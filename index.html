@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHARMA HUB | Virtual Chemistry Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101e31;color:#eef5ff;font-family:Arial,sans-serif}
+header{background:#142b49;padding:28px 18px;text-align:center;border-bottom:3px solid #20a6a0}
+header h1{margin:0;color:white;letter-spacing:2px}
+header p{color:#b9d5e7}
+main{max-width:950px;margin:auto;padding:22px}
+h2{color:#20c4b5}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{background:#20a6a0;color:#071d2d;border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#f28c28}
+button:disabled{opacity:.5;cursor:not-allowed}
+.panel,.card{background:#1d3b5a;border:1px solid #315675;border-radius:12px;padding:18px;margin:14px 0}
+.card h3{color:#f2a34d}
+input{width:100%;padding:13px;border-radius:8px;border:1px solid #20a6a0;background:#142b49;color:white;margin:10px 0}
+.step{background:#142b49;padding:18px;border-radius:10px;margin:15px 0;line-height:1.7}
+.hidden{display:none}
+.small{color:#b9d5e7;font-size:14px}
+#result{line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+<h1>PHARMA HUB</h1>
+<h2>VIRTUAL CHEMISTRY LAB</h2>
+<p>Explore. Experiment. Understand.</p>
+<p>General Chemistry & Organic Chemistry</p>
+</header>
+
+<main>
+<div class="panel">
+<h2>Welcome to Your Virtual Laboratory</h2>
+<p>Explore chemistry through guided virtual experiments. Choose a laboratory, study the materials, follow each step and observe the scientific results.</p>
+</div>
+
+<div class="tabs">
+<button onclick="showLab('general')">General Chemistry</button>
+<button onclick="showLab('organic')">Organic Chemistry</button>
+</div>
+
+<section id="general">
+<div class="card">
+<h2>General Chemistry</h2>
+<p>Explore chemical reactions, acids and bases, solutions, pH, titration and more.</p>
+<input id="searchGeneral" placeholder="Search experiments..." oninput="searchCards('searchGeneral','generalCards')">
+<div id="generalCards">
+<div class="card">
+<h3>Experiment 01: Acids and Bases</h3>
+<p>Explore the concept of acids, bases and pH using a virtual indicator.</p>
+<button onclick="startExperiment()">Start Experiment</button>
+</div>
+<div class="card"><h3>Experiment 02: Solutions</h3><p class="small">Concentration and dilution — coming soon.</p></div>
+<div class="card"><h3>Experiment 03: Chemical Reactions</h3><p class="small">Reaction types and equations — coming soon.</p></div>
+<div class="card"><h3>Experiment 04: Titration</h3><p class="small">Acid-base titration — coming soon.</p></div>
+</div>
+</div>
+</section>
+
+<section id="organic" class="hidden">
+<div class="card">
+<h2>Organic Chemistry</h2>
+<p>Explore carbon compounds, functional groups, molecular structures and organic reactions.</p>
+<input id="searchOrganic" placeholder="Search topics..." oninput="searchCards('searchOrganic','organicCards')">
+<div id="organicCards">
+<div class="card"><h3>Functional Groups</h3><p class="small">Identify important organic functional groups — coming soon.</p></div>
+<div class="card"><h3>Hydrocarbons</h3><p class="small">Alkanes, alkenes and alkynes — coming soon.</p></div>
+<div class="card"><h3>Alcohols and Phenols</h3><p class="small">Structure and properties — coming soon.</p></div>
+<div class="card"><h3>Aldehydes and Ketones</h3><p class="small">Structure and reactions — coming soon.</p></div>
+<div class="card"><h3>Carboxylic Acids and Esters</h3><p class="small">Structure and properties — coming soon.</p></div>
+</div>
+</div>
+</section>
+
+<section id="experiment" class="hidden">
+<div class="panel">
+<h2>Experiment 01: Acids and Bases</h2>
+<p><b>Objective:</b> Understand how pH indicates whether a solution is acidic, neutral or basic.</p>
+<h3>Virtual Materials</h3>
+<p>• Acidic solution (simulated)</p>
+<p>• Neutral solution (simulated)</p>
+<p>• Basic solution (simulated)</p>
+<p>• Universal indicator (simulated)</p>
+<p class="small">This is a digital simulation, not a real laboratory procedure.</p>
+
+<div class="step">
+<h3>Step 1: Choose a solution</h3>
+<button onclick="choose('acid')">Acidic solution</button>
+<button onclick="choose('neutral')">Neutral solution</button>
+<button onclick="choose('base')">Basic solution</button>
+</div>
+
+<div id="observation" class="step">
+Choose a solution to begin observing the experiment.
+</div>
+
+<div id="visual" style="height:100px;width:100px;border-radius:15px;margin:20px auto;background:#b9d5e7;border:3px solid white"></div>
+
+<div class="step">
+<h3>Scientific Results</h3>
+<div id="result">Your results will appear here.</div>
+</div>
+
+<button onclick="resetExperiment()">Reset Experiment</button>
+<button onclick="showLab('general')">Back to Experiments</button>
+</div>
+</section>
+
+<footer class="small" style="text-align:center;padding:25px">
+PHARMA HUB | Learn Together. Grow Together.
+</footer>
+</main>
+
+<script>
+function showLab(id){
+document.getElementById('general').classList.add('hidden');
+document.getElementById('organic').classList.add('hidden');
+document.getElementById('experiment').classList.add('hidden');
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
+}
+function startExperiment(){
+showLab('experiment');
+}
+function choose(type){
+let data={
+acid:{color:'#ef5555',name:'Acidic solution',ph:'2',indicator:'Red',explain:'The solution is acidic. Its pH is below 7.'},
+neutral:{color:'#55b978',name:'Neutral solution',ph:'7',indicator:'Green',explain:'The solution is neutral. Its pH is 7.'},
+base:{color:'#7054d8',name:'Basic solution',ph:'12',indicator:'Purple',explain:'The solution is basic. Its pH is above 7.'}
+};
+let d=data[type];
+document.getElementById('visual').style.background=d.color;
+document.getElementById('observation').innerHTML='<h3>Observation</h3>Selected: '+d.name+'<br>Indicator colour: '+d.indicator;
+document.getElementById('result').innerHTML='Simulated pH: <b>'+d.ph+'</b><br>Conclusion: '+d.explain+'<br><br>Remember: pH below 7 is acidic, pH 7 is neutral, and pH above 7 is basic.';
+}
+function resetExperiment(){
+document.getElementById('visual').style.background='#b9d5e7';
+document.getElementById('observation').innerHTML='Choose a solution to begin observing the experiment.';
+document.getElementById('result').innerHTML='Your results will appear here.';
+}
+function searchCards(inputId,listId){
+let q=document.getElementById(inputId).value.toLowerCase();
+let cards=document.getElementById(listId).children;
+for(let card of cards){
+card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+}
+}
+</script>
+</body>
+</html>
